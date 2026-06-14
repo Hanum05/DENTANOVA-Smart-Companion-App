@@ -1,1 +1,1755 @@
 
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DENTANOVA - Smart Companion Application</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for Screening Visuals -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dentanova: {
+                            50: '#faf5ff',
+                            100: '#f3e8ff',
+                            200: '#e9d5ff',
+                            300: '#d8b4fe',
+                            400: '#c084fc',
+                            500: '#a855f7',
+                            600: '#9333ea',
+                            700: '#7e22ce',
+                            800: '#6b21a8',
+                            900: '#581c87',
+                        },
+                        gummy: {
+                            light: '#ebd5ff',
+                            DEFAULT: '#d8b4fe',
+                            dark: '#7e22ce'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #faf8fc;
+        }
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .gummy-bounce {
+            animation: bounceGummy 2s infinite ease-in-out;
+        }
+        @keyframes bounceGummy {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-8px) scale(1.02); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="sticky top-0 z-50 glassmorphism border-b border-dentanova-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="flex-shrink-0 flex items-center gap-2">
+                        <div class="w-10 h-10 bg-dentanova-700 rounded-2xl flex items-center justify-center text-white font-black text-xl shadow-md shadow-dentanova-300 transform rotate-3">D</div>
+                        <div>
+                            <span class="font-extrabold text-xl tracking-tight text-dentanova-800">DENTANOVA</span>
+                            <span class="block text-[9px] text-dentanova-500 font-bold uppercase tracking-widest -mt-1">Smart Oral Nano-Gummy Anti-S-ECC</span>
+                        </div>
+                    </span>
+                </div>
+                <!-- Desktop Nav Links -->
+                <div class="hidden xl:flex items-center space-x-4">
+                    <a href="#skrining" class="text-slate-600 hover:text-dentanova-600 font-semibold text-xs transition">Skrining S-ECC</a>
+                    <a href="#kalkulator" class="text-slate-600 hover:text-dentanova-600 font-semibold text-xs transition">Kalkulator Dosis</a>
+                    <a href="#tracker" class="text-slate-600 hover:text-dentanova-600 font-semibold text-xs transition">Chewing Tracker</a>
+                    <a href="#petagigi" class="text-slate-600 hover:text-dentanova-600 font-semibold text-xs transition">Peta Gigi Susu</a>
+                    <a href="#brushtimer" class="text-slate-600 hover:text-dentanova-600 font-semibold text-xs transition">Denta Brush Timer</a>
+                    <a href="#simulator" class="text-slate-600 hover:text-dentanova-600 font-semibold text-xs transition">Lab Simulator</a>
+                    <a href="#jurnal" class="text-slate-600 hover:text-dentanova-600 font-semibold text-xs transition">Jurnal Gigi</a>
+                    <a href="#edukasi" class="text-slate-600 hover:text-dentanova-600 font-semibold text-xs transition">Edukasi</a>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="#preorder" class="bg-dentanova-700 hover:bg-dentanova-800 text-white font-bold text-xs px-4 py-2 rounded-xl shadow-sm transition">
+                        <i class="fa-solid fa-cart-shopping mr-1"></i> Pre-Order
+                    </a>
+                    <span class="hidden md:flex bg-dentanova-50 text-dentanova-700 border border-dentanova-100 text-[11px] px-3 py-1.5 rounded-full font-semibold items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Indonesia Emas 2045
+                    </span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-white via-dentanova-50 to-purple-100 py-16 px-4 border-b border-dentanova-100">
+        <!-- Decorative shapes -->
+        <div class="absolute top-10 right-10 w-72 h-72 bg-dentanova-200 rounded-full mix-blend-multiply filter blur-2xl opacity-40 animate-blob"></div>
+        <div class="absolute -bottom-10 left-10 w-80 h-80 bg-purple-200 rounded-full mix-blend-multiply filter blur-2xl opacity-40 animate-blob animation-delay-2000"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Sisi Kiri: Judul & Tombol Aksi -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <span class="bg-dentanova-100 text-dentanova-800 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-4 inline-block shadow-sm">
+                        Inovasi Riset & Pengabdian Masyarakat
+                    </span>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-tight mb-6">
+                        Proteksi Gigi Anak Sejak Dini dengan <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-dentanova-700 to-purple-500">DENTANOVA Smart Nano-Gummy</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                        Formulasi cerdas berbasis nano-enkapsulasi <strong>Xanthone Kulit Manggis</strong> dan <strong>Xylitol</strong> yang bekerja aktif sebagai inhibitor virulensi bakteri kariogenik penyebab karies parah (*Severe Early Childhood Caries* / S-ECC) guna mendukung senyum sehat anak emas Indonesia 2045.
+                    </p>
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+                        <a href="#skrining" class="bg-dentanova-700 hover:bg-dentanova-800 text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg shadow-dentanova-300 transition-all transform hover:-translate-y-0.5 flex items-center gap-2">
+                            <i class="fa-solid fa-stethoscope"></i> Mulai Skrining Karies S-ECC
+                        </a>
+                        <a href="#preorder" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 py-3.5 rounded-2xl shadow-sm transition-all transform hover:-translate-y-0.5 flex items-center gap-2">
+                            <i class="fa-solid fa-cart-shopping"></i> Pre-Order Sekarang
+                        </a>
+                    </div>
+                </div>
+                <!-- Hero Sisi Kanan: Tampilan Gambar Produk DENTANOVA -->
+                <div class="lg:col-span-5 flex justify-center relative">
+                    <div class="relative w-72 h-72 md:w-80 md:h-80 flex items-center justify-center">
+                        <!-- Pendaran latar belakang produk -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-dentanova-400 to-purple-300 rounded-full filter blur-3xl opacity-30 animate-pulse"></div>
+                        <!-- Elemen Gambar Produk DENTANOVA dengan Fallback apabila file kosong -->
+                        <img src="Produk DENTANOVA.png" alt="Produk DENTANOVA Smart Nano-Gummy" class="relative z-10 w-full h-full object-contain gummy-bounce drop-shadow-2xl" onerror="this.onerror=null; this.src='https://placehold.co/400x400/f3e8ff/6b21a8?text=DENTANOVA+Gummy';">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+        <!-- DISCLAIMER BANNER -->
+        <div class="bg-amber-50 border-l-4 border-amber-500 p-5 rounded-2xl shadow-sm">
+            <div class="flex gap-3">
+                <div class="text-amber-600 text-xl flex-shrink-0 mt-0.5"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                <div>
+                    <h4 class="font-extrabold text-amber-900 text-sm mb-1">Pemberitahuan Penting & Disclaimer Medis</h4>
+                    <p class="text-amber-800 text-xs leading-relaxed">
+                        Platform DENTANOVA ini dirancang sebagai sarana edukasi, visualisasi riset ilmiah, dan <strong>langkah awal preventif (tindakan pencegahan dini)</strong> terhadap risiko karies parah (S-ECC) pada anak. Hasil analisis skrining, kalkulator, maupun odontogram interaktif di dalam aplikasi ini bersifat estimasi preventif dan tidak sepenuhnya mutlak secara medis klinis. Evaluasi formal, diagnosis resmi, dan tindakan perawatan komprehensif <strong>tetap mutlak memerlukan pemeriksaan langsung secara berkala oleh profesional seperti Dokter Gigi atau Dokter Gigi Anak (Sp.KGA)</strong>.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- GRID INFOGRAFIS TEKNOLOGI -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white p-6 rounded-3xl border border-dentanova-100 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 bg-dentanova-100 text-dentanova-600 rounded-2xl flex items-center justify-center text-xl font-bold mb-4">
+                    <i class="fa-solid fa-atom"></i>
+                </div>
+                <h3 class="font-extrabold text-lg text-slate-900 mb-2">Nano-Enkapsulasi</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    Melindungi zat aktif Xanthone Kulit Manggis dari degradasi enzimatis saliva, menghasilkan pelepasan tertarget dan berkelanjutan di kavitas rongga mulut.
+                </p>
+            </div>
+            <div class="bg-white p-6 rounded-3xl border border-dentanova-100 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center text-xl font-bold mb-4">
+                    <i class="fa-solid fa-shield-virus"></i>
+                </div>
+                <h3 class="font-extrabold text-lg text-slate-900 mb-2">Inhibisi Bakteri Kariogenik</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    Xylitol & senyawa Xanthone aktif bersinergi merusak sintesis asam dan membran biofilm patogen pemicu karies agresif anak.
+                </p>
+            </div>
+            <div class="bg-white p-6 rounded-3xl border border-dentanova-100 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-xl font-bold mb-4">
+                    <i class="fa-solid fa-face-smile-beam"></i>
+                </div>
+                <h3 class="font-extrabold text-lg text-slate-900 mb-2">Ramah Anak (Child-Friendly)</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    Sediaan gummy kenyal yang disukai anak-anak dengan rasa manis sehat dari Xylitol murni tanpa memicu pembentukan asam asidogenik.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- FITUR 1: ASISTEN DIAGNOSIS S-ECC (SKRINING) -->
+        <section id="skrining" class="bg-white rounded-3xl border border-dentanova-100 shadow-md p-6 md:p-10 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-dentanova-50 rounded-bl-full -z-10"></div>
+            <div class="mb-8">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="bg-dentanova-700 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">FITUR 1</span>
+                    <h2 class="text-2xl md:text-3xl font-black text-slate-900">Skrining Deteksi Dini Risiko S-ECC</h2>
+                </div>
+                <p class="text-slate-600">
+                    Jawab pertanyaan di bawah ini dengan jujur untuk mendeteksi tingkat kerentanan karies parah (S-ECC) pada buah hati Anda secara dini.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Form Kuesioner -->
+                <div class="lg:col-span-7 bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                    <form id="formSkrining" class="space-y-5">
+                        <!-- Pertanyaan 1 -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-800 mb-2">1. Apakah anak sering tertidur sambil meminum botol susu berisi cairan manis/susu formula?</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <label class="border border-slate-200 rounded-xl p-3 text-center cursor-pointer hover:bg-dentanova-50 hover:border-dentanova-300 transition block relative">
+                                    <input type="radio" name="q1" value="0" class="sr-only" checked>
+                                    <span class="text-sm font-semibold">Tidak Pernah</span>
+                                </label>
+                                <label class="border border-slate-200 rounded-xl p-3 text-center cursor-pointer hover:bg-dentanova-50 hover:border-dentanova-300 transition block relative">
+                                    <input type="radio" name="q1" value="2" class="sr-only">
+                                    <span class="text-sm font-semibold">Kadang-kadang</span>
+                                </label>
+                                <label class="border border-slate-200 rounded-xl p-3 text-center cursor-pointer hover:bg-dentanova-50 hover:border-dentanova-300 transition block relative">
+                                    <input type="radio" name="q1" value="5" class="sr-only">
+                                    <span class="text-sm font-semibold">Sering/Selalu</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Pertanyaan 2 -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-800 mb-2">2. Berapa kali anak mengonsumsi makanan/minuman manis per hari (permen, biskuit, cokelat, jus)?</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <label class="border border-slate-200 rounded-xl p-3 text-center cursor-pointer hover:bg-dentanova-50 hover:border-dentanova-300 transition block relative">
+                                    <input type="radio" name="q2" value="0" class="sr-only" checked>
+                                    <span class="text-sm font-semibold">&lt; 1 Kali</span>
+                                </label>
+                                <label class="border border-slate-200 rounded-xl p-3 text-center cursor-pointer hover:bg-dentanova-50 hover:border-dentanova-300 transition block relative">
+                                    <input type="radio" name="q2" value="2" class="sr-only">
+                                    <span class="text-sm font-semibold">1 - 2 Kali</span>
+                                </label>
+                                <label class="border border-slate-200 rounded-xl p-3 text-center cursor-pointer hover:bg-dentanova-50 hover:border-dentanova-300 transition block relative">
+                                    <input type="radio" name="q2" value="5" class="sr-only">
+                                    <span class="text-sm font-semibold">&gt; 3 Kali</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Pertanyaan 3 -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-800 mb-2">3. Bagaimana kepatuhan menyikat gigi anak?</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <label class="border border-slate-200 rounded-xl p-3 text-center cursor-pointer hover:bg-dentanova-50 hover:border-dentanova-300 transition block relative">
+                                    <input type="radio" name="q3" value="0" class="sr-only" checked>
+                                    <span class="text-sm font-semibold">2x Sehari</span>
+                                </label>
+                                <label class="border border-slate-200 rounded-xl p-3 text-center cursor-pointer hover:bg-dentanova-50 hover:border-dentanova-300 transition block relative">
+                                    <input type="radio" name="q3" value="3" class="sr-only">
+                                    <span class="text-sm font-semibold">1x Sehari</span>
+                                </label>
+                                <label class="border border-slate-200 rounded-xl p-3 text-center cursor-pointer hover:bg-dentanova-50 hover:border-dentanova-300 transition block relative">
+                                    <input type="radio" name="q3" value="5" class="sr-only">
+                                    <span class="text-sm font-semibold">Jarang</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Pertanyaan 4 -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-800 mb-2">4. Apakah tampak adanya bintik putih (white spot) atau noda cokelat/hitam di permukaan gigi depan anak?</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <label class="border border-slate-200 rounded-xl p-3 text-center cursor-pointer hover:bg-dentanova-50 hover:border-dentanova-300 transition block relative">
+                                    <input type="radio" name="q4" value="0" class="sr-only" checked>
+                                    <span class="text-sm font-semibold">Tidak Ada</span>
+                                </label>
+                                <label class="border border-slate-200 rounded-xl p-3 text-center cursor-pointer hover:bg-dentanova-50 hover:border-dentanova-300 transition block relative">
+                                    <input type="radio" name="q4" value="3" class="sr-only">
+                                    <span class="text-sm font-semibold">Ada White Spot</span>
+                                </label>
+                                <label class="border border-slate-200 rounded-xl p-3 text-center cursor-pointer hover:bg-dentanova-50 hover:border-dentanova-300 transition block relative">
+                                    <input type="radio" name="q4" value="6" class="sr-only">
+                                    <span class="text-sm font-semibold">Lubang/Cokelat</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Pertanyaan 5 -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-800 mb-2">5. Kapan terakhir kali anak diajak berkunjung ke dokter gigi?</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <label class="border border-slate-200 rounded-xl p-3 text-center cursor-pointer hover:bg-dentanova-50 hover:border-dentanova-300 transition block relative">
+                                    <input type="radio" name="q5" value="0" class="sr-only" checked>
+                                    <span class="text-sm font-semibold">&lt; 6 Bulan Lalu</span>
+                                </label>
+                                <label class="border border-slate-200 rounded-xl p-3 text-center cursor-pointer hover:bg-dentanova-50 hover:border-dentanova-300 transition block relative">
+                                    <input type="radio" name="q5" value="2" class="sr-only">
+                                    <span class="text-sm font-semibold">&gt; 1 Tahun Lalu</span>
+                                </label>
+                                <label class="border border-slate-200 rounded-xl p-3 text-center cursor-pointer hover:bg-dentanova-50 hover:border-dentanova-300 transition block relative">
+                                    <input type="radio" name="q5" value="4" class="sr-only">
+                                    <span class="text-sm font-semibold">Belum Pernah</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="hitungSkrining()" class="w-full bg-dentanova-700 hover:bg-dentanova-800 text-white font-extrabold py-3.5 px-6 rounded-xl transition duration-150 transform active:scale-95 shadow-md flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass"></i> Analisis Tingkat Risiko S-ECC
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Hasil Diagnosis & AI Insights -->
+                <div class="lg:col-span-5 flex flex-col gap-6">
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col items-center justify-center text-center">
+                        <h4 class="font-bold text-slate-500 uppercase text-xs tracking-wider mb-2">Hasil Analisis Diagnosis</h4>
+                        <div id="skorDisplay" class="text-5xl font-black text-slate-800 mb-2">0 <span class="text-lg text-slate-400 font-normal">/ 25</span></div>
+                        <div id="badgeKategori" class="bg-slate-100 text-slate-700 font-bold px-4 py-1.5 rounded-full text-sm mb-4">
+                            Belum Ada Data
+                        </div>
+                        <p id="deskripsiHasil" class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Selesaikan kuesioner skrining di samping untuk melihat tingkat risiko anak Anda mengalami *Severe Early Childhood Caries* (S-ECC).
+                        </p>
+                        
+                        <!-- Canvas Chart.js (Radar Chart) -->
+                        <div class="w-full max-w-[240px] h-[240px]">
+                            <canvas id="screeningChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Rekomendasi Terapi DENTANOVA -->
+                    <div id="rekomendasiDentanova" class="bg-gradient-to-br from-dentanova-50 to-purple-100 border border-dentanova-200 rounded-2xl p-6 hidden">
+                        <div class="flex items-start gap-3">
+                            <div class="text-dentanova-700 text-2xl mt-0.5"><i class="fa-solid fa-hand-holding-medical"></i></div>
+                            <div class="space-y-2">
+                                <h4 class="font-extrabold text-dentanova-900 text-base mb-1">Rekomendasi Intervensi DENTANOVA</h4>
+                                <p id="teksRekomendasi" class="text-dentanova-800 text-xs leading-relaxed">
+                                    Sistem akan merumuskan dosis optimal DENTANOVA Nano-Gummy untuk menghambat akumulasi biofilm bakteri kariogenik.
+                                </p>
+                                <span class="inline-block text-[11px] font-bold text-dentanova-800 border border-dentanova-300 rounded px-2.5 py-1 bg-white">
+                                    Aman dikunyah balita usia 2-5 tahun
+                                </span>
+                                <p class="text-[10px] text-slate-500 leading-normal italic pt-1 border-t border-dentanova-200/50">
+                                    *Catatan: Platform ini adalah langkah preventif penunjang. Diagnosis klinis formal dan penanganan profesional tetap wajib dilakukan bersama Dokter Gigi Anda.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- FITUR 2: KALKULATOR DOSIS NANO-GUMMY -->
+        <section id="kalkulator" class="bg-white rounded-3xl border border-dentanova-100 shadow-md p-6 md:p-10">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="bg-dentanova-700 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">FITUR 2</span>
+                    <h2 class="text-2xl md:text-3xl font-black text-slate-900">Kalkulator Dosis Nano-Gummy DENTANOVA</h2>
+                </div>
+                <p class="text-slate-600 mb-8">
+                    Menghitung jumlah optimal butir gummy DENTANOVA yang dibutuhkan oleh si kecil per hari berdasarkan korelasi usia, berat badan, serta konsumsi harian zat Xanthone aktif dan Xylitol murni.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <!-- Form Input Dosis -->
+                    <div class="space-y-6 bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-800 mb-2">Pilih Rentang Usia Anak</label>
+                            <select id="usiaAnak" class="w-full border border-slate-300 rounded-xl px-4 py-3 bg-white focus:ring-2 focus:ring-dentanova-400 focus:outline-none font-semibold text-slate-700">
+                                <option value="2">2 - 3 Tahun (Balita Awal)</option>
+                                <option value="4">4 - 5 Tahun (Balita Madya)</option>
+                                <option value="6">Di atas 5 Tahun</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-slate-800 mb-2">Berat Badan Anak (kg)</label>
+                            <input type="number" id="beratBadan" placeholder="Misal: 15" min="5" max="40" class="w-full border border-slate-300 rounded-xl px-4 py-3 bg-white focus:ring-2 focus:ring-dentanova-400 focus:outline-none font-semibold text-slate-700">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-slate-800 mb-2">Tingkat Keparahan Karies (Klinis)</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <label class="border border-slate-200 rounded-xl p-2.5 text-center cursor-pointer hover:bg-slate-100 transition block">
+                                    <input type="radio" name="severity" value="low" class="sr-only" checked>
+                                    <span class="text-xs font-bold block">Pencegahan</span>
+                                </label>
+                                <label class="border border-slate-200 rounded-xl p-2.5 text-center cursor-pointer hover:bg-slate-100 transition block">
+                                    <input type="radio" name="severity" value="medium" class="sr-only">
+                                    <span class="text-xs font-bold block">Karies Ringan</span>
+                                </label>
+                                <label class="border border-slate-200 rounded-xl p-2.5 text-center cursor-pointer hover:bg-slate-100 transition block">
+                                    <input type="radio" name="severity" value="high" class="sr-only">
+                                    <span class="text-xs font-bold block">S-ECC Parah</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="hitungDosis()" class="w-full bg-dentanova-700 hover:bg-dentanova-800 text-white font-extrabold py-3.5 px-6 rounded-xl transition shadow-md flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-calculator"></i> Kalkulasi Dosis Aman
+                        </button>
+                    </div>
+
+                    <!-- Output Hasil Dosis -->
+                    <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-8 rounded-3xl relative overflow-hidden shadow-lg flex flex-col justify-between h-full min-h-[340px]">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-dentanova-700 rounded-full filter blur-2xl opacity-40"></div>
+                        
+                        <div>
+                            <span class="text-dentanova-400 text-xs font-bold tracking-widest uppercase mb-1 block">Rekomendasi Preskripsi</span>
+                            <h3 class="text-2xl font-black mb-4 flex items-center gap-2">
+                                <i class="fa-solid fa-cookie-bite text-dentanova-500"></i> DENTANOVA Gummy
+                            </h3>
+                            <hr class="border-slate-700 mb-6">
+                        </div>
+
+                        <div class="my-auto text-center py-4">
+                            <div id="jumlahDosisGummy" class="text-6xl font-black text-dentanova-400 mb-1">2 <span class="text-xl text-white font-semibold">Butir</span></div>
+                            <span class="text-slate-400 text-xs font-medium block">Dosis optimal per hari (Pagi & Malam setelah sikat gigi)</span>
+                        </div>
+
+                        <div class="bg-slate-800/80 border border-slate-700/60 p-4 rounded-xl mt-4">
+                            <h4 class="text-xs font-bold text-slate-300 uppercase mb-1 tracking-wider"><i class="fa-solid fa-circle-info text-dentanova-400"></i> Parameter Zat Aktif:</h4>
+                            <p id="teksKandunganZat" class="text-[11px] text-slate-400 leading-relaxed">
+                                Setara dengan ekstrak Xanthone Kulit Manggis 25mg dan Xylitol murni 0.5g per butir gummy untuk menekan pH rongga mulut di bawah ambang asidogenik 5.5.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- FITUR 3: CHEWING TRACKER & GAMIFIKASI REWARD -->
+        <section id="tracker" class="bg-white rounded-3xl border border-dentanova-100 shadow-md p-6 md:p-10">
+            <div class="flex flex-col lg:flex-row gap-8 items-start">
+                <div class="lg:w-1/2">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="bg-dentanova-700 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">FITUR 3</span>
+                        <h2 class="text-2xl md:text-3xl font-black text-slate-900">Chewing Tracker & Reward</h2>
+                    </div>
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        Ajak anak berpartisipasi aktif dalam menjaga kesehatan gigi mereka. Beri tanda bintang setiap kali si kecil selesai mengunyah gummy DENTANOVA pagi dan malam secara teratur!
+                    </p>
+
+                    <!-- Kalender Tracker Interaktif -->
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                        <div class="flex justify-between items-center mb-4">
+                            <h4 class="font-bold text-slate-800"><i class="fa-solid fa-calendar-day text-dentanova-700"></i> Log Mingguan</h4>
+                            <span id="streakCounter" class="bg-dentanova-100 text-dentanova-800 text-xs font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-fire"></i> 0 Hari Beruntun</span>
+                        </div>
+                        <div class="grid grid-cols-7 gap-2 text-center">
+                            <span class="text-xs font-bold text-slate-400">Sen</span>
+                            <span class="text-xs font-bold text-slate-400">Sel</span>
+                            <span class="text-xs font-bold text-slate-400">Rab</span>
+                            <span class="text-xs font-bold text-slate-400">Kam</span>
+                            <span class="text-xs font-bold text-slate-400">Jum</span>
+                            <span class="text-xs font-bold text-slate-400">Sab</span>
+                            <span class="text-xs font-bold text-slate-400">Min</span>
+
+                            <!-- Tracker Buttons -->
+                            <button onclick="toggleDay(0, this)" class="h-12 rounded-xl border-2 border-slate-200 flex flex-col items-center justify-center bg-white hover:border-dentanova-400 transition-all font-bold text-xs gap-1">
+                                <span>P</span><i class="fa-solid fa-star text-[10px] text-slate-300"></i>
+                            </button>
+                            <button onclick="toggleDay(1, this)" class="h-12 rounded-xl border-2 border-slate-200 flex flex-col items-center justify-center bg-white hover:border-dentanova-400 transition-all font-bold text-xs gap-1">
+                                <span>S</span><i class="fa-solid fa-star text-[10px] text-slate-300"></i>
+                            </button>
+                            <button onclick="toggleDay(2, this)" class="h-12 rounded-xl border-2 border-slate-200 flex flex-col items-center justify-center bg-white hover:border-dentanova-400 transition-all font-bold text-xs gap-1">
+                                <span>R</span><i class="fa-solid fa-star text-[10px] text-slate-300"></i>
+                            </button>
+                            <button onclick="toggleDay(3, this)" class="h-12 rounded-xl border-2 border-slate-200 flex flex-col items-center justify-center bg-white hover:border-dentanova-400 transition-all font-bold text-xs gap-1">
+                                <span>K</span><i class="fa-solid fa-star text-[10px] text-slate-300"></i>
+                            </button>
+                            <button onclick="toggleDay(4, this)" class="h-12 rounded-xl border-2 border-slate-200 flex flex-col items-center justify-center bg-white hover:border-dentanova-400 transition-all font-bold text-xs gap-1">
+                                <span>J</span><i class="fa-solid fa-star text-[10px] text-slate-300"></i>
+                            </button>
+                            <button onclick="toggleDay(5, this)" class="h-12 rounded-xl border-2 border-slate-200 flex flex-col items-center justify-center bg-white hover:border-dentanova-400 transition-all font-bold text-xs gap-1">
+                                <span>S</span><i class="fa-solid fa-star text-[10px] text-slate-300"></i>
+                            </button>
+                            <button onclick="toggleDay(6, this)" class="h-12 rounded-xl border-2 border-slate-200 flex flex-col items-center justify-center bg-white hover:border-dentanova-400 transition-all font-bold text-xs gap-1">
+                                <span>M</span><i class="fa-solid fa-star text-[10px] text-slate-300"></i>
+                            </button>
+                        </div>
+                        <div class="mt-4 flex justify-between">
+                            <button onclick="resetTracker()" class="text-[11px] font-bold text-purple-700 hover:underline">Hapus Semua Log Mingguan</button>
+                            <span class="text-[11px] text-slate-500 italic">Klik kolom hari jika anak sudah mengunyah</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bagian Kanan: Karakter Pendamping & Reward Badges -->
+                <div class="lg:w-1/2 w-full flex flex-col md:flex-row gap-6 items-center justify-center bg-gradient-to-tr from-purple-50 to-dentanova-100 p-8 rounded-3xl border border-dentanova-200">
+                    <div class="text-center md:text-left">
+                        <div class="w-24 h-24 bg-white rounded-full mx-auto md:mx-0 flex items-center justify-center shadow-md mb-4 gummy-bounce border-4 border-dentanova-300">
+                            <!-- Gummy Bear SVG Character in Purple -->
+                            <svg class="w-16 h-16 text-dentanova-500" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2c1.1 0 2 .9 2 2 0 .37-.1.71-.27 1 .74.45 1.27 1.24 1.27 2.16 0 .54-.18 1.04-.47 1.45.6.83.97 1.84.97 2.94 0 1.9-1.07 3.55-2.65 4.38.41.48.65 1.1.65 1.77 0 1.5-1.2 2.7-2.7 2.7-.93 0-1.74-.47-2.22-1.18-.48.71-1.29 1.18-2.22 1.18-1.5 0-2.7-1.2-2.7-2.7 0-.67.24-1.29.65-1.77C5.57 14.7 4.5 13.05 4.5 11.15c0-1.1.37-2.11.97-2.94-.29-.41-.47-.91-.47-1.45 0-.92.53-1.71 1.27-2.16-.17-.29-.27-.63-.27-1 0-1.1.9-2 2-2 .8 0 1.48.47 1.8 1.15C10.4 4.25 11.17 4 12 4c.83 0 1.6.25 2.2.65.32-.68 1-1.15 1.8-1.15zM8.5 11c-.55 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1zm7 0c-.55 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-extrabold text-slate-900 text-lg">Si Gummy Nova!</h4>
+                        <p class="text-xs text-slate-600 mt-1 max-w-xs">"Kunyah Gummy DENTANOVA-mu hari ini ya, bantu aku mengusir kuman kariogenik dari gigimu!"</p>
+                    </div>
+
+                    <div class="flex-grow space-y-4 w-full">
+                        <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider text-center md:text-left">Daftar Penghargaan Anda</h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div id="badge1" class="bg-white border border-slate-200/60 p-3 rounded-2xl flex items-center gap-2 grayscale opacity-50 transition">
+                                <div class="text-2xl text-amber-500"><i class="fa-solid fa-award"></i></div>
+                                <div>
+                                    <h5 class="text-xs font-bold text-slate-800 leading-none">Awal Baik</h5>
+                                    <span class="text-[9px] text-slate-500">Gummy hari ke-1</span>
+                                </div>
+                            </div>
+                            <div id="badge2" class="bg-white border border-slate-200/60 p-3 rounded-2xl flex items-center gap-2 grayscale opacity-50 transition">
+                                <div class="text-2xl text-purple-500"><i class="fa-solid fa-shield"></i></div>
+                                <div>
+                                    <h5 class="text-xs font-bold text-slate-800 leading-none">Gigi Perisai</h5>
+                                    <span class="text-[9px] text-slate-500">Log kunyah 3 Hari</span>
+                                </div>
+                            </div>
+                            <div id="badge3" class="bg-white border border-slate-200/60 p-3 rounded-2xl flex items-center gap-2 grayscale opacity-50 transition">
+                                <div class="text-2xl text-emerald-500"><i class="fa-solid fa-crown"></i></div>
+                                <div>
+                                    <h5 class="text-xs font-bold text-slate-800 leading-none">Anti S-ECC</h5>
+                                    <span class="text-[9px] text-slate-500">Log kunyah 7 Hari</span>
+                                </div>
+                            </div>
+                            <div id="badge4" class="bg-white border border-slate-200/60 p-3 rounded-2xl flex items-center gap-2 grayscale opacity-50 transition">
+                                <div class="text-2xl text-indigo-500"><i class="fa-solid fa-gem"></i></div>
+                                <div>
+                                    <h5 class="text-xs font-bold text-slate-800 leading-none">Gigi Emas</h5>
+                                    <span class="text-[9px] text-slate-500">Menyikat gigi teratur</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- FITUR 7: PETA GIGI SUSU INTERAKTIF -->
+        <section id="petagigi" class="bg-white rounded-3xl border border-dentanova-100 shadow-md p-6 md:p-10">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <div class="lg:w-5/12 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-dentanova-700 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">FITUR 7</span>
+                        <h2 class="text-2xl md:text-3xl font-black text-slate-900">Peta Gigi Susu Interaktif</h2>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Pantau kondisi masing-masing dari 20 gigi susu si kecil secara visual. Ketuk pada gigi tertentu untuk mengubah kondisinya secara bergantian:
+                    </p>
+                    
+                    <!-- Legenda Status Gigi -->
+                    <div class="space-y-2 pt-1">
+                        <div class="flex items-center gap-3 text-xs text-slate-700 font-semibold">
+                            <span class="w-4 h-4 rounded bg-emerald-500 inline-block shadow-sm"></span>
+                            <span>Kondisi Sehat &amp; Bersih</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs text-slate-700 font-semibold">
+                            <span class="w-4 h-4 rounded bg-amber-400 inline-block shadow-sm"></span>
+                            <span>Bintik Putih / Karies Dini (White Spot)</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs text-slate-700 font-semibold">
+                            <span class="w-4 h-4 rounded bg-rose-600 inline-block shadow-sm"></span>
+                            <span>Lubang Gigi Aktif (Karies S-ECC)</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs text-slate-700 font-semibold">
+                            <span class="w-4 h-4 rounded bg-slate-400 inline-block shadow-sm"></span>
+                            <span>Gigi Tanggal / Ompong</span>
+                        </div>
+                    </div>
+
+                    <!-- Indeks dmf-t -->
+                    <div class="bg-slate-50 border border-slate-200 p-4 rounded-2xl">
+                        <h4 class="font-bold text-xs text-slate-500 uppercase tracking-wider mb-2">Skor Indeks Risiko Gigi (dmf-t)</h4>
+                        <div class="flex items-baseline gap-2 mb-2">
+                            <span id="dmftScore" class="text-4xl font-black text-slate-900">0.0</span>
+                            <span class="text-xs font-bold text-slate-500">Gigi Berlubang/Tanggal</span>
+                        </div>
+                        <p id="toothMapFeedback" class="text-xs text-slate-600 leading-normal">
+                            Semua gigi susu anak dalam kondisi prima dan sehat! Pertahankan performa ini dengan menjaga asupan rendah gula dan rutin mengunyah Gummy DENTANOVA.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Bagian Visualisasi Odontogram -->
+                <div class="lg:w-7/12 w-full bg-slate-50 border border-slate-200 p-6 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <h4 class="font-extrabold text-sm text-slate-800 mb-6 text-center">Visual Odontogram Gigi Susu Anak (20 Gigi)</h4>
+                        
+                        <!-- Gigi Rahang Atas (Upper Arch) -->
+                        <div class="space-y-4 mb-8">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest text-center block">Rahang Atas (Upper Arch)</span>
+                            <div class="flex justify-center gap-2.5 flex-wrap">
+                                <button id="tooth-UA1" onclick="toggleTooth('UA1')" class="w-11 h-11 bg-emerald-500 hover:scale-105 transition rounded-xl text-white font-bold flex flex-col items-center justify-center text-[10px] shadow-sm relative"><span>UA1</span></button>
+                                <button id="tooth-UA2" onclick="toggleTooth('UA2')" class="w-11 h-11 bg-emerald-500 hover:scale-105 transition rounded-xl text-white font-bold flex flex-col items-center justify-center text-[10px] shadow-sm relative"><span>UA2</span></button>
+                                <button id="tooth-UA3" onclick="toggleTooth('UA3')" class="w-11 h-11 bg-emerald-500 hover:scale-105 transition rounded-xl text-white font-bold flex flex-col items-center justify-center text-[10px] shadow-sm relative"><span>UA3</span></button>
+                                <button id="tooth-UA4" onclick="toggleTooth('UA4')" class="w-11 h-11 bg-emerald-500 hover:scale-105 transition rounded-xl text-white font-bold flex flex-col items-center justify-center text-[10px] shadow-sm relative"><span>UA4</span></button>
+                                <button id="tooth-UA5" onclick="toggleTooth('UA5')" class="w-11 h-11 bg-emerald-500 hover:scale-105 transition rounded-xl text-white font-bold flex flex-col items-center justify-center text-[10px] shadow-sm relative"><span>UA5</span></button>
+                                <button id="tooth-UA6" onclick="toggleTooth('UA6')" class="w-11 h-11 bg-emerald-500 hover:scale-105 transition rounded-xl text-white font-bold flex flex-col items-center justify-center text-[10px] shadow-sm relative"><span>UA6</span></button>
+                                <button id="tooth-UA7" onclick="toggleTooth('UA7')" class="w-11 h-11 bg-emerald-500 hover:scale-105 transition rounded-xl text-white font-bold flex flex-col items-center justify-center text-[10px] shadow-sm relative"><span>UA7</span></button>
+                                <button id="tooth-UA8" onclick="toggleTooth('UA8')" class="w-11 h-11 bg-emerald-500 hover:scale-105 transition rounded-xl text-white font-bold flex flex-col items-center justify-center text-[10px] shadow-sm relative"><span>UA8</span></button>
+                                <button id="tooth-UA9" onclick="toggleTooth('UA9')" class="w-11 h-11 bg-emerald-500 hover:scale-105 transition rounded-xl text-white font-bold flex flex-col items-center justify-center text-[10px] shadow-sm relative"><span>UA9</span></button>
+                                <button id="tooth-UA10" onclick="toggleTooth('UA10')" class="w-11 h-11 bg-emerald-500 hover:scale-105 transition rounded-xl text-white font-bold flex flex-col items-center justify-center text-[10px] shadow-sm relative"><span>UA10</span></button>
+                            </div>
+                        </div>
+
+                        <!-- Gigi Rahang Bawah (Lower Arch) -->
+                        <div class="space-y-4">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest text-center block">Rahang Bawah (Lower Arch)</span>
+                            <div class="flex justify-center gap-2.5 flex-wrap">
+                                <button id="tooth-LA1" onclick="toggleTooth('LA1')" class="w-11 h-11 bg-emerald-500 hover:scale-105 transition rounded-xl text-white font-bold flex flex-col items-center justify-center text-[10px] shadow-sm relative"><span>LA1</span></button>
+                                <button id="tooth-LA2" onclick="toggleTooth('LA2')" class="w-11 h-11 bg-emerald-500 hover:scale-105 transition rounded-xl text-white font-bold flex flex-col items-center justify-center text-[10px] shadow-sm relative"><span>LA2</span></button>
+                                <button id="tooth-LA3" onclick="toggleTooth('LA3')" class="w-11 h-11 bg-emerald-500 hover:scale-105 transition rounded-xl text-white font-bold flex flex-col items-center justify-center text-[10px] shadow-sm relative"><span>LA3</span></button>
+                                <button id="tooth-LA4" onclick="toggleTooth('LA4')" class="w-11 h-11 bg-emerald-500 hover:scale-105 transition rounded-xl text-white font-bold flex flex-col items-center justify-center text-[10px] shadow-sm relative"><span>LA4</span></button>
+                                <button id="tooth-LA5" onclick="toggleTooth('LA5')" class="w-11 h-11 bg-emerald-500 hover:scale-105 transition rounded-xl text-white font-bold flex flex-col items-center justify-center text-[10px] shadow-sm relative"><span>LA5</span></button>
+                                <button id="tooth-LA6" onclick="toggleTooth('LA6')" class="w-11 h-11 bg-emerald-500 hover:scale-105 transition rounded-xl text-white font-bold flex flex-col items-center justify-center text-[10px] shadow-sm relative"><span>LA6</span></button>
+                                <button id="tooth-LA7" onclick="toggleTooth('LA7')" class="w-11 h-11 bg-emerald-500 hover:scale-105 transition rounded-xl text-white font-bold flex flex-col items-center justify-center text-[10px] shadow-sm relative"><span>LA7</span></button>
+                                <button id="tooth-LA8" onclick="toggleTooth('LA8')" class="w-11 h-11 bg-emerald-500 hover:scale-105 transition rounded-xl text-white font-bold flex flex-col items-center justify-center text-[10px] shadow-sm relative"><span>LA8</span></button>
+                                <button id="tooth-LA9" onclick="toggleTooth('LA9')" class="w-11 h-11 bg-emerald-500 hover:scale-105 transition rounded-xl text-white font-bold flex flex-col items-center justify-center text-[10px] shadow-sm relative"><span>LA9</span></button>
+                                <button id="tooth-LA10" onclick="toggleTooth('LA10')" class="w-11 h-11 bg-emerald-500 hover:scale-105 transition rounded-xl text-white font-bold flex flex-col items-center justify-center text-[10px] shadow-sm relative"><span>LA10</span></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 border-t border-slate-200/60 pt-4 flex flex-wrap gap-4 text-xs font-semibold justify-around text-slate-500">
+                        <span>Sehat: <strong id="healthyCount" class="text-slate-800">20 gigi</strong></span>
+                        <span>Berlubang: <strong id="decayedCount" class="text-slate-800">0 gigi</strong></span>
+                        <span>Tanggal: <strong id="missingCount" class="text-slate-800">0 gigi</strong></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- FITUR 8: DENTA BRUSH TIMER (SIKAT GIGI 2 MENIT) -->
+        <section id="brushtimer" class="bg-white rounded-3xl border border-dentanova-100 shadow-md p-6 md:p-10">
+            <div class="flex flex-col lg:flex-row gap-8 items-center">
+                <!-- Sisi Kiri: Timer Dial -->
+                <div class="lg:w-1/2 flex flex-col items-center bg-slate-50 border border-slate-200 p-8 rounded-2xl w-full">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span id="timerStatus" class="bg-dentanova-100 text-dentanova-800 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">SIAP SIKAT!</span>
+                        <label class="flex items-center gap-1.5 cursor-pointer text-xs font-bold text-slate-600">
+                            <input type="checkbox" id="soundEffectsEnabled" checked class="rounded border-slate-300 text-dentanova-600 focus:ring-dentanova-400">
+                            <span>Efek Suara</span>
+                        </label>
+                    </div>
+
+                    <!-- Progress Ring -->
+                    <div class="relative w-52 h-52 flex items-center justify-center mb-6">
+                        <svg class="w-full h-full transform -rotate-90">
+                            <circle cx="104" cy="104" r="100" stroke="#f1f5f9" stroke-width="8" fill="transparent" />
+                            <circle id="timerProgressRing" cx="104" cy="104" r="100" stroke="#7e22ce" stroke-width="8" fill="transparent" stroke-dasharray="628" stroke-dashoffset="0" class="transition-all duration-1000 ease-linear" />
+                        </svg>
+                        <div class="absolute flex flex-col items-center">
+                            <span id="timerCountdown" class="text-5xl font-black text-slate-800 tracking-tight">02:00</span>
+                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">Durasi</span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 w-full max-w-sm">
+                        <button onclick="toggleBrushTimer()" class="flex-1 bg-dentanova-700 hover:bg-dentanova-800 text-white font-extrabold py-3 px-4 rounded-xl text-sm transition shadow flex items-center justify-center gap-2">
+                            <i id="playIcon" class="fa-solid fa-play"></i> <span id="btnTimerText">Mulai Menyikat</span>
+                        </button>
+                        <button onclick="resetBrushTimer()" class="bg-white border border-slate-300 text-slate-700 font-bold px-4 py-3 rounded-xl hover:bg-slate-100 transition">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sisi Kanan: Panduan Visual & Instruksi Sikat -->
+                <div class="lg:w-1/2 space-y-5">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-dentanova-700 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">FITUR 8</span>
+                        <h2 class="text-2xl md:text-3xl font-black text-slate-900">Denta Brush Timer</h2>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Ajarkan si kecil menyikat gigi selama <strong>2 menit penuh</strong> secara komprehensif. Timer pintar ini akan memandu si kecil sikat gigi di 4 zona mulut secara bergantian setiap 30 detik!
+                    </p>
+
+                    <!-- Zona Panduan Aktif -->
+                    <div id="brushGuideCard" class="bg-gradient-to-br from-dentanova-50 to-purple-100 border border-dentanova-200 p-6 rounded-2xl flex gap-4">
+                        <div class="text-dentanova-600 text-3xl mt-0.5"><i id="zoneIcon" class="fa-solid fa-teeth-open"></i></div>
+                        <div>
+                            <h4 id="zoneTitle" class="font-black text-dentanova-900 text-base mb-1">Persiapan Sikat Gigi</h4>
+                            <p id="zoneDesc" class="text-dentanova-800 text-xs leading-relaxed">
+                                Siapkan sikat gigi anak, bubuhkan pasta gigi ber-fluoride seukuran biji jagung, lalu tekan tombol 'Mulai Menyikat'!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- FITUR 4: LAB INHIBISI SIMULATOR INTERAKTIF -->
+        <section id="simulator" class="bg-white rounded-3xl border border-dentanova-100 shadow-md p-6 md:p-10">
+            <div class="flex flex-col lg:flex-row gap-8 items-center">
+                <div class="lg:w-5/12 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-dentanova-700 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">FITUR 4</span>
+                        <h2 class="text-2xl md:text-3xl font-black text-slate-900">Lab Simulator Inhibisi S-ECC</h2>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Lihat visualisasi bagaimana nanopartikel pembawa ekstrak Xanthone Kulit Manggis dan molekul Xylitol mendisrupsi metabolisme energi dari bakteri kariogenik.
+                    </p>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-indigo-500 text-white flex items-center justify-center text-xs font-bold mt-0.5">1</span>
+                            <p class="text-slate-600 text-xs">
+                                <strong>Bakteri Kariogenik</strong> menghasilkan asam tinggi yang mengikis lapisan enamel gigi susu balita secara agresif.
+                            </p>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-dentanova-500 text-white flex items-center justify-center text-xs font-bold mt-0.5">2</span>
+                            <p class="text-slate-600 text-xs">
+                                Senyawa flavonoid &amp; senyawa Xanthone aktif berpenetrasi kuat menghancurkan biofilm pelindung bakteri.
+                            </p>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold mt-0.5">3</span>
+                            <p class="text-slate-600 text-xs">
+                                <strong>Xylitol</strong> menghambat fermentasi bakteri, menimbulkan siklus krisis energi yang melumpuhkan koloni bakteri (*futile cycle*).
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 pt-2">
+                        <button onclick="startSimulation()" class="bg-dentanova-700 hover:bg-dentanova-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow flex items-center gap-1.5">
+                            <i class="fa-solid fa-play"></i> Mulai Nano-Inhibisi
+                        </button>
+                        <button onclick="resetSimulation()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-4 py-2.5 rounded-xl transition border border-slate-200">
+                            <i class="fa-solid fa-rotate-left"></i> Reset Lab
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Simulation Canvas -->
+                <div class="lg:w-7/12 w-full flex flex-col items-center">
+                    <div class="w-full relative bg-slate-950 rounded-2xl overflow-hidden border border-slate-800 shadow-lg">
+                        <div class="absolute top-3 left-3 bg-black/60 backdrop-blur border border-slate-700/50 text-white text-[10px] font-mono px-2 py-1 rounded">
+                            STATUS: <span id="simStatus" class="text-amber-400">SIAP DISIMULASIKAN</span>
+                        </div>
+                        <canvas id="simCanvas" class="w-full h-[260px] block"></canvas>
+                    </div>
+                    <!-- Legenda Elemen -->
+                    <div class="flex flex-wrap gap-4 mt-3 text-xs justify-center">
+                        <span class="flex items-center gap-1.5 text-slate-600">
+                            <span class="w-3.5 h-3.5 rounded-full bg-emerald-400 inline-block"></span> Bakteri Kariogenik
+                        </span>
+                        <span class="flex items-center gap-1.5 text-slate-600">
+                            <span class="w-3.5 h-3.5 rounded-full bg-purple-500 inline-block animate-ping"></span> Nano-Xanthone Active
+                        </span>
+                        <span class="flex items-center gap-1.5 text-slate-600">
+                            <span class="w-3.5 h-3.5 rounded-full bg-amber-400 inline-block"></span> Xylitol Molecule
+                        </span>
+                        <span class="flex items-center gap-1.5 text-slate-600">
+                            <span class="w-3.5 h-3.5 border border-dashed border-slate-400 inline-block"></span> Lapisan Biofilm
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- FITUR 5: JURNAL KESEHATAN GIGI ANAK -->
+        <section id="jurnal" class="bg-white rounded-3xl border border-dentanova-100 shadow-md p-6 md:p-10">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="bg-dentanova-700 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">FITUR 5</span>
+                    <h2 class="text-2xl md:text-3xl font-black text-slate-900">Jurnal Gigi &amp; Riwayat Keluhan</h2>
+                </div>
+                <p class="text-slate-600 mb-8">
+                    Catat tumbuh kembang gigi anak, gejala linu, atau tanda karies lainnya yang dirasakan untuk memonitor efektivitas terapi jangka panjang.
+                </p>
+
+                <!-- Custom Inline Toast / Error Notification instead of browser alert() -->
+                <div id="jurnalToast" class="hidden bg-red-50 border border-red-200 text-red-800 text-xs px-4 py-3 rounded-xl mb-4 flex items-center justify-between">
+                    <span id="jurnalToastMessage">Harap lengkapi semua isian sebelum menyimpan catatan!</span>
+                    <button onclick="closeJurnalToast()" class="text-red-500 font-bold ml-2 hover:text-red-700">×</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                    <!-- Form Tambah Jurnal -->
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+                        <h4 class="font-bold text-slate-800 text-sm mb-2 uppercase tracking-wide">Buat Catatan Jurnal Baru</h4>
+                        
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Pemeriksaan/Keluhan</label>
+                            <input type="date" id="jurnalTanggal" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-dentanova-400">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Gejala/Keluhan yang Teramati</label>
+                            <select id="jurnalGejala" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-dentanova-400">
+                                <option value="Kondisi Gigi Sehat & Bersih">Kondisi Gigi Sehat &amp; Bersih</option>
+                                <option value="Bintik Putih (White Spot)">Bintik Putih (White Spot)</option>
+                                <option value="Linu saat mengonsumsi dingin/panas">Linu saat mengonsumsi dingin/panas</option>
+                                <option value="Ada bengkak/gusi merah">Ada bengkak/gusi merah</option>
+                                <option value="Terjadi karies baru">Terjadi karies baru</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Catatan Tambahan Orang Tua</label>
+                            <textarea id="jurnalCatatan" rows="3" placeholder="Misal: Selesai menyikat gigi anak merasa linu pada bagian graham bawah..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-dentanova-400"></textarea>
+                        </div>
+
+                        <button type="button" onclick="simpanJurnal()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-4 rounded-xl text-sm transition shadow">
+                            <i class="fa-solid fa-circle-plus"></i> Simpan Catatan Gigi
+                        </button>
+                    </div>
+
+                    <!-- List Jurnal -->
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-slate-800 text-sm uppercase tracking-wide">Daftar Riwayat Kesehatan Gigi</h4>
+                        <div id="jurnalList" class="space-y-3 max-h-[350px] overflow-y-auto pr-2">
+                            <!-- Placeholder empty state -->
+                            <div class="text-center py-12 border-2 border-dashed border-slate-200 rounded-2xl bg-white text-slate-400">
+                                <i class="fa-solid fa-folder-open text-3xl mb-2"></i>
+                                <p class="text-xs font-medium">Belum ada catatan jurnal. Mulai catat perkembangan gigi anak!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- FITUR 6: PUSAT EDUKASI & HUBUNGAN DENGAN INDONESIA EMAS 2045 -->
+        <section id="edukasi" class="bg-white rounded-3xl p-6 md:p-12 relative overflow-hidden shadow-md border border-dentanova-100 text-slate-800">
+            <div class="absolute -right-12 -bottom-12 w-96 h-96 bg-dentanova-50 rounded-full opacity-60 filter blur-3xl"></div>
+            
+            <div class="max-w-5xl mx-auto relative z-10">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="bg-dentanova-700 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">FITUR 6</span>
+                <h2 class="text-3xl md:text-4xl font-black text-slate-900">Portal Edukasi S-ECC &amp; Indonesia Emas 2045</h2>
+            </div>
+            <p class="text-slate-600 text-sm md:text-base font-medium mb-10 max-w-3xl leading-relaxed">
+                Bagian ini memaparkan kompilasi kajian ilmiah patobiologis dari riset pengembangan DENTANOVA. Memahami hubungan sebab-akibat kesehatan rongga mulut dengan pembentukan masa depan kognitif anak bangsa.
+            </p>
+
+            <!-- KOMPARASI VISUAL GIGI SEHAT VS TIDAK SEHAT -->
+            <div class="mb-12">
+                <h3 class="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
+                    <i class="fa-solid fa-scale-balanced text-dentanova-600"></i> Panduan Praktis: Gigi Sehat vs. Gigi Tidak Sehat
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Gigi Sehat Card -->
+                    <div class="bg-emerald-50/50 border border-emerald-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-tooth"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-emerald-900 text-base">Ciri-Ciri Gigi Sehat Anak</h4>
+                                <span class="text-[10px] text-emerald-600 font-bold uppercase tracking-wider">Kondisi Oral Prima</span>
+                            </div>
+                        </div>
+                        <ul class="space-y-3 text-xs text-emerald-800 font-medium">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i>
+                                <span><strong>Warna Putih Merata:</strong> Gigi terlihat bersih bercahaya alami, berwarna putih susu tanpa adanya bercak buram ataupun noda gelap.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i>
+                                <span><strong>Gusi Segar Merah Muda:</strong> Gusi yang sehat berwarna merah muda (*coral pink*), bertekstur kencang, melekat erat pada leher gigi, dan tidak berdarah saat disikat.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i>
+                                <span><strong>Aroma Napas Segar:</strong> Tidak mengeluarkan bau menyengat dari rongga mulut karena minimnya bakteri pembusuk dan penumpukan sisa makanan.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i>
+                                <span><strong>Sensasi Makan Normal:</strong> Anak bebas mengunyah makanan atau meminum air dingin/hangat tanpa keluhan ngilu atau rasa tidak nyaman.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-500 mt-0.5"></i>
+                                <span><strong>Struktur Enamel Halus:</strong> Permukaan gigi saat diraba terasa licin, padat, keras, dan utuh tanpa ada retakan atau cuilan mikro.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Gigi Tidak Sehat Card -->
+                    <div class="bg-rose-50/50 border border-rose-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-rose-100 text-rose-600 rounded-xl flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-bacteria"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-rose-900 text-base">Ciri-Ciri Gigi Tidak Sehat (S-ECC)</h4>
+                                <span class="text-[10px] text-rose-600 font-bold uppercase tracking-wider">Indikasi Infeksi & Kerusakan</span>
+                            </div>
+                        </div>
+                        <ul class="space-y-3 text-xs text-rose-800 font-medium">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-xmark text-rose-500 mt-0.5"></i>
+                                <span><strong>Bintik Putih Kapur / Cokelat:</strong> Munculnya bercak keputihan kering (*white spot*) yang melunak hingga menjadi noda cekung kehitaman/lubang gigi.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-xmark text-rose-500 mt-0.5"></i>
+                                <span><strong>Gusi Merah Meradang:</strong> Gusi bengkak kemerahan, terasa lunak/lembek, dan sangat mudah berdarah secara spontan saat menyikat gigi atau mengunyah.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-xmark text-rose-500 mt-0.5"></i>
+                                <span><strong>Bau Napas Kurang Sedap:</strong> Aroma napas berbau busuk persisten (*halitosis*) akibat aktivitas fermentasi anaerob bakteri di celah karies.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-xmark text-rose-500 mt-0.5"></i>
+                                <span><strong>Nyeri Ngilu yang Sensitif:</strong> Anak sering rewel mengeluh linu ketika makan manis atau terpapar es krim dingin, bahkan nyeri spontan berdenyut saat tidur.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-xmark text-rose-500 mt-0.5"></i>
+                                <span><strong>Enamel Keropos & Patah:</strong> Mahkota gigi kehilangan kalsium sehingga rapuh, mudah rompang, rompang bertahap hingga menyisakan sisa akar gigi.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left Side: Interactive Deep Dives Accordion -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <h4 class="text-dentanova-700 font-extrabold text-xs uppercase tracking-widest mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-book-open-reader"></i> Jurnal &amp; Modul Kedokteran Gigi Preventif
+                        </h4>
+
+                        <!-- Deep Dive 1 -->
+                        <details class="group bg-slate-50 border border-slate-200 rounded-2xl p-5 cursor-pointer transition hover:bg-dentanova-50/50" open>
+                            <summary class="font-extrabold text-sm md:text-base text-dentanova-800 flex justify-between items-center list-none">
+                                <span>1. Patobiologi Bakteri Kariogenik dalam S-ECC</span>
+                                <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-xs text-slate-600"></i></span>
+                            </summary>
+                            <div class="text-slate-700 text-[13px] font-medium leading-relaxed mt-3 space-y-2">
+                                <p>
+                                    *Severe Early Childhood Caries* (S-ECC) merupakan penyakit infeksi kronis agresif yang menyerang gigi susu balita usia di bawah 6 tahun. Karies kognitif agresif dipicu oleh aktivitas koloni bakteri asidogenik seperti <strong class="text-slate-950 font-bold underline decoration-dentanova-500">Streptococcus mutans</strong> dan bakteri pendukung anaerob <strong class="text-slate-950 font-bold underline decoration-dentanova-500">Scardovia wiggsiae</strong>.
+                                </p>
+                                <p>
+                                    Bakteri kariogenik ini memfermentasi sukrosa menjadi asam laktat secara cepat, menciptakan lingkungan asam ekstrem di bawah pH kritis 5.5 yang memicu demineralisasi enamel gigi susu yang tipis. Biofilm matriks eksopolisakarida tebal yang diproduksi juga mengisolasi kuman dari bilasan air liur biasa.
+                                </p>
+                            </div>
+                        </details>
+
+                        <!-- Deep Dive 2 -->
+                        <details class="group bg-slate-50 border border-slate-200 rounded-2xl p-5 cursor-pointer transition hover:bg-dentanova-50/50">
+                            <summary class="font-extrabold text-sm md:text-base text-dentanova-800 flex justify-between items-center list-none">
+                                <span>2. Sains &amp; Sinergisme Farmakologis Xanthone - Xylitol pada S-ECC</span>
+                                <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-xs text-slate-600"></i></span>
+                            </summary>
+                            <div class="text-slate-700 text-[13px] font-medium leading-relaxed mt-3 space-y-3">
+                                <div class="border-l-2 border-dentanova-500 pl-3">
+                                    <h5 class="font-bold text-slate-900 text-xs uppercase tracking-wide mb-1 text-dentanova-700">Mekanisme Molekuler Xanthone (Alfa-Mangostin)</h5>
+                                    <p class="text-slate-800">
+                                        Kulit manggis (*Garcinia mangostana L.*) mengandung senyawa bioaktif polifenol golongan <strong class="text-slate-950">Xanthone</strong> dengan derivat utama <strong>Alfa-Mangostin</strong>. Secara biokimia, senyawa lipofilik ini berpenetrasi ke dalam membran sel hidrofobik bakteri Gram-positif kariogenik (*S. mutans* dan *S. wiggsiae*). Alfa-Mangostin merusak integritas membran sitoplasma kuman, memicu kebocoran ion intraselular penting (seperti kalium), dan mengganggu rantai transportasi elektron bakteri.
+                                    </p>
+                                    <p class="text-slate-800 mt-1">
+                                        Selain itu, Xanthone menghambat ekspresi gen pembentuk enzim <strong class="text-slate-950">Glukosiltransferase (GTF)</strong>. Hambatan pada enzim GTF ini menghentikan sintesis glukan ekstraselular tak larut air (*insoluble glucan*), sehingga bakteri kehilangan kemampuan untuk melekat erat (*adhesi*) satu sama lain dan gagal membentuk koloni biofilm plak gigi yang destruktif.
+                                    </p>
+                                </div>
+                                
+                                <div class="border-l-2 border-amber-500 pl-3">
+                                    <h5 class="font-bold text-slate-900 text-xs uppercase tracking-wide mb-1 text-amber-700">Mekanisme Jalur Krisis Energi Xylitol ("Futile Cycle")</h5>
+                                    <p class="text-slate-800">
+                                        <strong>Xylitol</strong> merupakan senyawa gula alkohol berkarbon 5 (pentitol) yang tidak dapat difermentasikan oleh bakteri asidogenik mulut menjadi produk sampingan asam laktat. Bakteri kariogenik secara aktif menyerap Xylitol melalui sistem fosfotransferase fosfoenolpiruvat (PEP-PTS), mengubahnya menjadi <strong>Xylitol-5-Fosfat (X5P)</strong> di dalam sel kuman.
+                                    </p>
+                                    <p class="text-slate-800 mt-1">
+                                        Karena bakteri tidak memiliki enzim yang kompatibel untuk memetabolisme X5P lebih lanjut, senyawa beracun ini menumpuk di sitoplasma kuman. Penumpukan ini memicu <strong class="text-slate-950">"Futile Cycle" (Siklus Krisis Energi)</strong>: bakteri terpaksa membuang energi ATP yang sangat berharga hanya untuk memompa racun X5P keluar dari tubuhnya secara terus-menerus. Akibatnya, kuman mengalami kelaparan energi kronis, kehilangan viabilitas pertumbuhannya, dan mengalami penurunan laju reproduksi secara masif.
+                                    </p>
+                                </div>
+
+                                <div class="border-l-2 border-emerald-500 pl-3">
+                                    <h5 class="font-bold text-slate-900 text-xs uppercase tracking-wide mb-1 text-emerald-700">Efek Sinergis terhadap Pengendalian pH &amp; Remineralisasi</h5>
+                                    <p class="text-slate-800">
+                                        Kombinasi kedua zat aktif ini menciptakan sinergi terapeutik preventif yang luar biasa. Saat Xanthone melumpuhkan dinding sel dan merontokkan biofilm pelindung bakteri karies, Xylitol memotong pasokan asam dari bakteri serta merangsang sekresi kelenjar saliva (air liur). 
+                                    </p>
+                                    <p class="text-slate-800 mt-1">
+                                        Peningkatan volume air liur ini secara alami meningkatkan konsentrasi bikarbonat (kapasitas dapar/buffer saliva) untuk menetralkan asam rongga mulut dengan cepat kembali ke pH aman di atas 5.5, sekaligus melimpahkan ion kalsium dan fosfat yang sangat dibutuhkan oleh enamel gigi susu anak untuk proses <strong class="text-slate-950">remineralisasi aktif (memperbaiki white spot sebelum berlubang)</strong>.
+                                    </p>
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- Deep Dive 3 -->
+                        <details class="group bg-slate-50 border border-slate-200 rounded-2xl p-5 cursor-pointer transition hover:bg-dentanova-50/50">
+                            <summary class="font-extrabold text-sm md:text-base text-dentanova-800 flex justify-between items-center list-none">
+                                <span>3. Peran Strategis Teknologi Enkapsulasi Orally Dispersible</span>
+                                <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-xs text-slate-600"></i></span>
+                            </summary>
+                            <div class="text-slate-700 text-[13px] font-medium leading-relaxed mt-3 space-y-2">
+                                <p>
+                                    Pelepasan zat aktif herba dalam mulut seringkali terkendala oleh pembilasan cepat oleh cairan saliva (*salivary clearance*). DENTANOVA mengatasi hambatan bioavailabilitas ini melalui teknologi <strong class="text-slate-950 font-bold">Nano-Enkapsulasi</strong> berbasis polimer mukoadhesif alami (seperti Kitosan).
+                                </p>
+                                <p>
+                                    Ukuran partikel nano di bawah 200 nm memproteksi polifenol Xanthone sensitif dari degradasi enzimatik air liur. Saat digigit, matriks nano-gummy melunak dan melepaskan bahan aktif secara perlahan (*sustained-release*) langsung menempel pada mikro-retensi biofilm gigi susu, memberikan perlindungan antibakteri yang bertahan lama.
+                                </p>
+                            </div>
+                        </details>
+
+                        <!-- Deep Dive 4 -->
+                        <details class="group bg-slate-50 border border-slate-200 rounded-2xl p-5 cursor-pointer transition hover:bg-dentanova-50/50">
+                            <summary class="font-extrabold text-sm md:text-base text-dentanova-800 flex justify-between items-center list-none">
+                                <span>4. Dampak Sistemik S-ECC: Jembatan Karies Menuju Stunting</span>
+                                <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-xs text-slate-600"></i></span>
+                            </summary>
+                            <div class="text-slate-700 text-[13px] font-medium leading-relaxed mt-3 space-y-2">
+                                <p>
+                                    Asumsi bahwa karies gigi susu dapat disepelekan karena akan diganti gigi permanen adalah kekeliruan medis yang besar. S-ECC adalah infeksi invasif kronis. Gigi susu yang rusak parah menimbulkan rasa sakit berdenyut konstan yang mengganggu kemampuan makan padat anak (*impaired mastication*), menurunkan nafsu makan secara masif.
+                                </p>
+                                <p>
+                                    Penolakan makan ini berujung langsung pada gangguan penyerapan nutrisi penting (malnutrisi kronis). Selain itu, infeksi pulpa gigi yang dibiarkan memicu pelepasan terus-menerus sitokin proinflamasi (TNF-alpha, IL-1, IL-6) ke sirkulasi pembuluh darah yang dapat mengganggu pembentukan hormon pertumbuhan (*growth hormone*), memicu <strong class="text-slate-950 font-bold underline decoration-rose-500">Stunting</strong> serta penurunan kapasitas IQ anak.
+                                </p>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- Right Side: 2045 Indonesia Emas & Infographics -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-dentanova-50/60 border border-dentanova-100 p-6 rounded-3xl space-y-4">
+                            <h4 class="text-dentanova-800 font-extrabold text-sm uppercase tracking-wider">Menuju Indonesia Emas 2045</h4>
+                            <p class="text-slate-700 text-xs font-semibold leading-relaxed">
+                                Visi Indonesia Emas 2045 menuntut lahirnya generasi masa depan yang kompetitif, sehat fisik, tangguh mental, dan cerdas kognitif untuk mendongkrak bonus demografi nasional. 
+                            </p>
+                            <div class="bg-gradient-to-r from-dentanova-700 to-purple-600 p-4 rounded-2xl text-center shadow-md">
+                                <div class="text-3xl font-black text-white">ZERO S-ECC</div>
+                                <span class="text-[10px] text-dentanova-100 font-bold uppercase tracking-wider block mt-1">Visi Kesehatan Oral Nasional 2045</span>
+                            </div>
+                            <p class="text-[11px] text-slate-600 font-medium leading-relaxed">
+                                DENTANOVA berkomitmen menghadirkan produk terapi alternatif berbasis riset multidisiplin mahasiswa untuk merancang herba preventif berbiaya terjangkau dengan mengolah komoditas lokal melimpah guna mendukung pencegahan stunting pada masa emas pertumbuhan balita.
+                            </p>
+                        </div>
+
+                        <!-- FAQ Quick Card -->
+                        <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200">
+                            <h4 class="font-extrabold text-sm mb-3 text-slate-900"><i class="fa-regular fa-circle-question text-dentanova-600"></i> Panduan Singkat Orang Tua</h4>
+                            <ul class="space-y-2.5 text-xs text-slate-700 font-medium">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-dentanova-600 font-bold">&#8226;</span>
+                                    <span><strong class="text-slate-900">Kapan waktu terbaik mengonsumsi DENTANOVA?</strong> Malam hari setelah sikat gigi terakhir sebelum tidur agar pelepasan terkontrol Nano-Xanthone bekerja optimal semalaman.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-dentanova-600 font-bold">&#8226;</span>
+                                    <span><strong class="text-slate-900">Apakah aman tertelan?</strong> Sangat aman! Gummy diproduksi menggunakan bahan gelatin food-grade premium dan pemanis non-kariogenik Xylitol alami.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- FITUR PRE-ORDER & CONTACT (NO PRICE & NO BATCH) -->
+        <section id="preorder" class="bg-gradient-to-br from-dentanova-50 to-purple-100 rounded-3xl p-6 md:p-12 border border-dentanova-200 relative overflow-hidden">
+            <div class="absolute -right-16 -top-16 w-48 h-48 bg-dentanova-200 rounded-full filter blur-3xl opacity-50"></div>
+            
+            <div class="max-w-5xl mx-auto flex flex-col lg:flex-row items-center gap-10">
+                <!-- Visual Box/Bottle Representation -->
+                <div class="w-full lg:w-5/12 flex justify-center">
+                    <div class="relative w-64 h-80 bg-white rounded-3xl border border-dentanova-200/80 shadow-2xl p-6 flex flex-col justify-between items-center transform hover:rotate-2 transition-all duration-300">
+                        <div class="w-full flex justify-between items-center">
+                            <span class="bg-purple-100 text-purple-700 font-extrabold text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider">Premium Herba</span>
+                            <div class="w-6 h-6 rounded-full bg-dentanova-700 flex items-center justify-center text-white text-[9px] font-bold">D</div>
+                        </div>
+                        
+                        <!-- Visual Konten Produk Terpasang Gambar Utama -->
+                        <div class="flex flex-col items-center my-auto">
+                            <img src="Produk DENTANOVA.png" alt="Produk DENTANOVA" class="w-40 h-40 object-contain drop-shadow-lg gummy-bounce" onerror="this.onerror=null; this.src='https://placehold.co/200x200/f3e8ff/6b21a8?text=DENTANOVA+Gummy';">
+                            <h4 class="font-black text-slate-800 text-lg tracking-tight mt-2">DENTANOVA Gummy</h4>
+                            <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider text-center">Nano-Enkapsulasi Xanthone &amp; Xylitol</span>
+                        </div>
+                        
+                        <div class="w-full bg-slate-50 border border-slate-100 rounded-xl p-2.5 text-center text-xs font-bold text-dentanova-700">
+                            Anti-S-ECC &amp; Karies Gigi Anak
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text content & Contacts (No Pricing, No Batch) -->
+                <div class="w-full lg:w-7/12 space-y-6">
+                    <div class="space-y-2">
+                        <span class="bg-dentanova-700 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider inline-block">FORMULIR PRE-ORDER &amp; KONSULTASI</span>
+                        <h2 class="text-3xl md:text-4xl font-black text-slate-900 leading-tight">Dapatkan Proteksi Gigi Terbaik Sekarang!</h2>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Hubungi tim riset dan pelayanan kami secara langsung untuk melakukan pre-order sediaan <strong>DENTANOVA Smart Nano-Gummy</strong>. Amankan kuota pemesanan herba preventif anak Anda demi mewujudkan senyum sehat balita Indonesia.
+                        </p>
+                    </div>
+
+                    <!-- Benefits list -->
+                    <div class="grid grid-cols-2 gap-4 text-xs font-bold text-slate-700">
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-dentanova-600"></i> Formulasi Alami &amp; Aman</div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-dentanova-600"></i> Berbasis Riset Kedokteran Gigi</div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-dentanova-600"></i> Manis Sehat dari Xylitol</div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-dentanova-600"></i> 100% Produk Kebanggaan Lokal</div>
+                    </div>
+
+                    <div class="border-t border-dentanova-200/60 pt-6 flex flex-col sm:flex-row gap-4">
+                        <!-- WA Contact (No Pricing / No Batch) -->
+                        <a href="https://wa.me/6281331965094?text=Halo%20Tim%20DENTANOVA%2C%20saya%20tertarik%20untuk%20pre-order%20dan%20konsultasi%20mengenai%20produk%20Smart%20Oral%20Nano-Gummy%20Anti%20S-ECC.%20Mohon%20informasinya." target="_blank" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-4 px-6 rounded-2xl transition duration-150 transform hover:-translate-y-0.5 shadow-lg shadow-emerald-200/50 flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> Hubungi via WhatsApp
+                        </a>
+                        
+                        <!-- IG Contact -->
+                        <a href="https://instagram.com/arhanumch" target="_blank" class="flex-1 bg-gradient-to-r from-purple-600 to-pink-500 hover:opacity-95 text-white font-extrabold py-4 px-6 rounded-2xl transition duration-150 transform hover:-translate-y-0.5 shadow-lg shadow-pink-200/40 flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-instagram text-lg"></i> Kunjungi @arhanumch
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-white py-12 mt-16 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div>
+                    <span class="flex items-center gap-2 mb-2">
+                        <div class="w-8 h-8 bg-dentanova-700 rounded-xl flex items-center justify-center text-white font-black text-lg transform rotate-3">D</div>
+                        <span class="font-extrabold text-lg text-white">DENTANOVA</span>
+                    </span>
+                    <p class="text-xs text-slate-400">Smart Oral Nano-Gummy Berbasis Nanoenkapsulasi Xanthone Kulit Manggis dan Xylitol</p>
+                </div>
+                <div class="text-xs text-slate-400 text-center md:text-right">
+                    <p>&copy; 2026 DENTANOVA Research Team. All Rights Reserved.</p>
+                    <p class="mt-1">Dukung Terwujudnya Generasi Emas Indonesia 2045 yang Sehat Gigi dan Bebas Karies</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- JAVASCRIPT PROGRAMMING LOGIC -->
+    <script>
+        // STATE GLOBAL APLIKASI
+        let chartInstance = null;
+        let streakCount = 0;
+        let logsMingguan = Array(7).fill(false);
+        let simInterval = null;
+        let simRunning = false;
+
+        // STATE PETA GIGI
+        let toothStates = {}; 
+        const defaultTeeth = [
+            'UA1', 'UA2', 'UA3', 'UA4', 'UA5', 'UA6', 'UA7', 'UA8', 'UA9', 'UA10',
+            'LA1', 'LA2', 'LA3', 'LA4', 'LA5', 'LA6', 'LA7', 'LA8', 'LA9', 'LA10'
+        ];
+        
+        // STATE SIKAT GIGI TIMER
+        let brushTimerInterval = null;
+        let brushSecondsLeft = 120; // 2 Menit
+        let brushRunning = false;
+
+        // DATA SIMULATOR LAB NANO
+        const canvas = document.getElementById('simCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        // LOAD DATA AWAL SAAT STARTUP
+        window.onload = function() {
+            initScreeningChart();
+            setupCanvasSize();
+            initJurnal();
+            initToothStates(); 
+            startLabAnimation();
+        }
+
+        // ==========================================
+        // FITUR 7: LOGIKA PETA GIGI INTERAKTIF (ODONTOGRAM)
+        // ==========================================
+        function initToothStates() {
+            defaultTeeth.forEach(tId => {
+                toothStates[tId] = 'sehat'; 
+            });
+            renderToothMap();
+        }
+
+        function toggleTooth(tId) {
+            const current = toothStates[tId];
+            let nextState = 'sehat';
+            if (current === 'sehat') {
+                nextState = 'whitespot';
+            } else if (current === 'whitespot') {
+                nextState = 'cavity';
+            } else if (current === 'cavity') {
+                nextState = 'tanggal';
+            } else {
+                nextState = 'sehat';
+            }
+            toothStates[tId] = nextState;
+            
+            playAudioTone(600, 'triangle', 0.08);
+            renderToothMap();
+        }
+
+        function renderToothMap() {
+            let decayed = 0;
+            let missing = 0;
+            let healthy = 0;
+
+            defaultTeeth.forEach(tId => {
+                const btn = document.getElementById(`tooth-${tId}`);
+                if (!btn) return;
+                
+                const state = toothStates[tId];
+                btn.className = "w-11 h-11 hover:scale-105 transition rounded-xl text-white font-bold flex flex-col items-center justify-center text-[10px] shadow-sm relative";
+
+                if (state === 'sehat') {
+                    btn.classList.add('bg-emerald-500');
+                    healthy++;
+                } else if (state === 'whitespot') {
+                    btn.classList.add('bg-amber-400');
+                } else if (state === 'cavity') {
+                    btn.classList.add('bg-rose-600');
+                    decayed++;
+                } else if (state === 'tanggal') {
+                    btn.classList.add('bg-slate-400');
+                    missing++;
+                }
+            });
+
+            // Hitung WHO dmf-t index score
+            const score = decayed + missing;
+            document.getElementById('dmftScore').innerText = score.toFixed(1);
+            document.getElementById('decayedCount').innerText = `${decayed} gigi`;
+            document.getElementById('missingCount').innerText = `${missing} gigi`;
+            document.getElementById('healthyCount').innerText = `${healthy} gigi`;
+
+            let feedback = "";
+            if (score === 0) {
+                feedback = "Semua gigi susu anak dalam kondisi prima dan sehat! Pertahankan performa ini dengan menjaga asupan rendah gula dan rutin mengunyah Gummy DENTANOVA.";
+            } else if (score <= 2) {
+                feedback = "Terdeteksi adanya risiko karies ringan/awal (dmf-t ≤ 2). Segera optimalkan preskripsi kunyah DENTANOVA (2 butir/hari) untuk remineralisasi white spot secara aktif.";
+            } else {
+                feedback = "Indikasi tingkat karies parah (S-ECC). Enamel gigi sangat terdegradasi akibat patogen asidogenik. Segera hubungi spesialis kedokteran gigi anak (KGA) dan tingkatkan kepatuhan menyikat gigi.";
+            }
+            document.getElementById('toothMapFeedback').innerText = feedback;
+        }
+
+
+        // ==========================================
+        // FITUR 8: LOGIKA DENTA BRUSH TIMER
+        // ==========================================
+        function playAudioTone(freq, type, duration) {
+            const isSoundEnabled = document.getElementById('soundEffectsEnabled').checked;
+            if (!isSoundEnabled) return;
+
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.type = type || 'sine';
+                osc.frequency.value = freq;
+                
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                console.log("Audio API blocked or not supported on this device/browser.", e);
+            }
+        }
+
+        function toggleBrushTimer() {
+            if (brushRunning) {
+                clearInterval(brushTimerInterval);
+                brushRunning = false;
+                document.getElementById('btnTimerText').innerText = "Lanjutkan Menyikat";
+                document.getElementById('playIcon').className = "fa-solid fa-play";
+                document.getElementById('timerStatus').innerText = "DI-PAUSE";
+            } else {
+                brushRunning = true;
+                document.getElementById('btnTimerText').innerText = "Pause";
+                document.getElementById('playIcon').className = "fa-solid fa-pause";
+                document.getElementById('timerStatus').innerText = "MENYIKAT AKTIF";
+                
+                playAudioTone(880, 'sine', 0.2);
+
+                brushTimerInterval = setInterval(() => {
+                    brushSecondsLeft--;
+                    updateBrushUI();
+
+                    if (brushSecondsLeft <= 0) {
+                        clearInterval(brushTimerInterval);
+                        brushRunning = false;
+                        brushSecondsLeft = 120;
+                        playAudioTone(523.25, 'sine', 0.5); 
+                        setTimeout(() => playAudioTone(659.25, 'sine', 0.5), 200); 
+                        setTimeout(() => playAudioTone(783.99, 'sine', 0.6), 400); 
+                        document.getElementById('timerStatus').innerText = "SELESAI!";
+                        document.getElementById('btnTimerText').innerText = "Mulai Menyikat";
+                        document.getElementById('playIcon').className = "fa-solid fa-play";
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetBrushTimer() {
+            clearInterval(brushTimerInterval);
+            brushRunning = false;
+            brushSecondsLeft = 120;
+            updateBrushUI();
+            document.getElementById('timerStatus').innerText = "SIAP SIKAT!";
+            document.getElementById('btnTimerText').innerText = "Mulai Menyikat";
+            document.getElementById('playIcon').className = "fa-solid fa-play";
+        }
+
+        function updateBrushUI() {
+            const m = Math.floor(brushSecondsLeft / 60);
+            const s = brushSecondsLeft % 60;
+            document.getElementById('timerCountdown').innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+
+            const percentage = brushSecondsLeft / 120;
+            const offset = 628 - (percentage * 628);
+            document.getElementById('timerProgressRing').style.strokeDashoffset = offset;
+
+            let icon = "fa-circle-chevron-right";
+            let title = "Persiapan Sikat Gigi";
+            let desc = "Siapkan sikat gigi anak, bubuhkan pasta gigi ber-fluoride seukuran biji jagung, lalu tekan tombol 'Mulai Menyikat'!";
+
+            if (brushRunning) {
+                if (brushSecondsLeft > 90) {
+                    icon = "fa-solid fa-teeth-open";
+                    title = "Zona 1: Sikat Gigi Seri Depan";
+                    desc = "Sikat bagian luar gigi depan atas dan bawah dengan gerakan melingkar melingkar lembut selama 30 detik.";
+                    if (brushSecondsLeft % 2 === 0) playAudioTone(300, 'square', 0.05);
+                } else if (brushSecondsLeft > 60) {
+                    icon = "fa-solid fa-arrow-right-to-bracket";
+                    title = "Zona 2: Sikat Bagian Geraham Kanan";
+                    desc = "Sikat permukaan gigi pengunyah geraham kanan atas dan bawah. Sikat maju mundur dengan lembut.";
+                    if (brushSecondsLeft % 2 === 0) playAudioTone(350, 'square', 0.05);
+                } else if (brushSecondsLeft > 30) {
+                    icon = "fa-solid fa-arrow-left-to-bracket";
+                    title = "Zona 3: Sikat Bagian Geraham Kiri";
+                    desc = "Pindah ke geraham sisi kiri atas dan bawah. Pastikan semua sela sisa makanan tersapu bersih!";
+                    if (brushSecondsLeft % 2 === 0) playAudioTone(400, 'square', 0.05);
+                } else {
+                    icon = "fa-solid fa-circle-exclamation";
+                    title = "Zona 4: Sikat Sisi Dalam & Lidah";
+                    desc = "Miringkan sikat gigi untuk menyapu permukaan bagian dalam gigi seri dan lidah anak untuk menghilangkan sarang kuman.";
+                    if (brushSecondsLeft % 2 === 0) playAudioTone(450, 'square', 0.05);
+                }
+            }
+
+            document.getElementById('zoneIcon').className = `fa-solid ${icon}`;
+            document.getElementById('zoneTitle').innerText = title;
+            document.getElementById('zoneDesc').innerText = desc;
+        }
+
+
+        // ==========================================
+        // FITUR 1: LOGIKA ASISTEN DIAGNOSIS & CHART
+        // ==========================================
+        function initScreeningChart() {
+            const ctxChart = document.getElementById('screeningChart').getContext('2d');
+            chartInstance = new Chart(ctxChart, {
+                type: 'radar',
+                data: {
+                    labels: ['Diet Manis', 'Higiene', 'Gejala Klinis', 'Kunjungan Klinik', 'Pola Tidur'],
+                    datasets: [{
+                        label: 'Skor Risiko S-ECC',
+                        data: [0, 0, 0, 0, 0],
+                        backgroundColor: 'rgba(126, 34, 206, 0.2)',
+                        borderColor: 'rgba(126, 34, 206, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(126, 34, 206, 1)',
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { display: true },
+                            suggestedMin: 0,
+                            suggestedMax: 5
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        function hitungSkrining() {
+            const form = document.getElementById('formSkrining');
+            const q1Val = parseInt(form.elements['q1'].value);
+            const q2Val = parseInt(form.elements['q2'].value);
+            const q3Val = parseInt(form.elements['q3'].value);
+            const q4Val = parseInt(form.elements['q4'].value);
+            const q5Val = parseInt(form.elements['q5'].value);
+
+            const totalSkor = q1Val + q2Val + q3Val + q4Val + q5Val;
+            
+            let kategori = "";
+            let warnaBadgeClass = "";
+            let deskripsi = "";
+            let rekomendasiMedis = "";
+
+            if (totalSkor <= 5) {
+                kategori = "RISIKO RENDAH (PREVENTIF)";
+                warnaBadgeClass = "bg-emerald-100 text-emerald-800 border border-emerald-300";
+                deskripsi = "Selamat! Gigi anak tergolong aman dari potensi Severe Early Childhood Caries (S-ECC). Lanjutkan program pemeliharaan preventif.";
+                rekomendasiMedis = "Rekomendasi DENTANOVA: Cukup konsumsi 1 butir Gummy DENTANOVA di malam hari untuk menjaga proteksi mulut alami.";
+            } else if (totalSkor <= 12) {
+                kategori = "RISIKO SEDANG (WASPADA)";
+                warnaBadgeClass = "bg-amber-100 text-amber-800 border border-amber-300";
+                deskripsi = "Pola makan dan kebersihan mulut anak perlu perhatian lebih ekstra. Risiko S-ECC tergolong sedang dan berpotensi mengalami lubang dalam waktu dekat.";
+                rekomendasiMedis = "Rekomendasi DENTANOVA: Konsumsi 2 butir Gummy DENTANOVA setiap hari (pagi dan malam). Mulai tingkatkan intensitas sikat gigi teratur.";
+            } else {
+                kategori = "RISIKO TINGGI (BAHAYA S-ECC)";
+                warnaBadgeClass = "bg-rose-100 text-rose-800 border border-rose-300 animate-pulse";
+                deskripsi = "Anak menunjukkan indikasi kerentanan karies ekstrem (S-ECC). Enamel gigi sangat rapuh dan bakteri asidogenik aktif mendominasi biofilm rongga mulut.";
+                rekomendasiMedis = "Rekomendasi DENTANOVA: Terapi intensif kunyah DENTANOVA 3 butir harian di bawah pengawasan orang tua. Sangat disarankan segera hubungi dokter gigi anak spesialis (KGA)!";
+            }
+
+            document.getElementById('skorDisplay').innerHTML = `${totalSkor} <span class="text-lg text-slate-400 font-normal">/ 25</span>`;
+            
+            const badge = document.getElementById('badgeKategori');
+            badge.className = `${warnaBadgeClass} font-bold px-4 py-1.5 rounded-full text-sm mb-4`;
+            badge.innerText = kategori;
+
+            document.getElementById('deskripsiHasil').innerText = deskripsi;
+
+            chartInstance.data.datasets[0].data = [q2Val, q3Val, q4Val, q5Val, q1Val];
+            chartInstance.update();
+
+            document.getElementById('teksRekomendasi').innerText = rekomendasiMedis;
+            document.getElementById('rekomendasiDentanova').classList.remove('hidden');
+        }
+
+
+        // ==========================================
+        // FITUR 2: KALKULATOR DOSIS NANO-GUMMY
+        // ==========================================
+        function hitungDosis() {
+            const usia = parseInt(document.getElementById('usiaAnak').value);
+            const berat = parseFloat(document.getElementById('beratBadan').value);
+            const severity = document.querySelector('input[name="severity"]:checked').value;
+
+            if (!berat || berat <= 0) {
+                document.getElementById('jumlahDosisGummy').innerHTML = `<span class="text-sm text-purple-400 font-bold">Harap Masukkan Berat Badan</span>`;
+                return;
+            }
+
+            let dosisButir = 1;
+            let kandunganXanthone = 0;
+            let kandunganXylitol = 0;
+
+            if (severity === "low") {
+                dosisButir = berat < 15 ? 1 : 2;
+            } else if (severity === "medium") {
+                dosisButir = berat < 15 ? 2 : 3;
+            } else {
+                dosisButir = berat < 15 ? 3 : 4;
+            }
+
+            if (dosisButir > 4) dosisButir = 4;
+
+            kandunganXanthone = dosisButir * 25; 
+            kandunganXylitol = (dosisButir * 0.5).toFixed(1); 
+
+            document.getElementById('jumlahDosisGummy').innerHTML = `${dosisButir} <span class="text-xl text-white font-semibold">Butir / Hari</span>`;
+            document.getElementById('teksKandunganZat').innerHTML = `Setara dengan ekstrak Xanthone Kulit Manggis ${kandunganXanthone}mg dan Xylitol murni ${kandunganXylitol}g per butir gummy untuk menekan pH rongga mulut di bawah ambang asidogenik 5.5.`;
+        }
+
+
+        // ==========================================
+        // FITUR 3: CHEWING TRACKER & GAMIFIKASI
+        // ==========================================
+        function toggleDay(index, btnElement) {
+            logsMingguan[index] = !logsMingguan[index];
+
+            const starIcon = btnElement.querySelector('i');
+            if (logsMingguan[index]) {
+                btnElement.classList.remove('bg-white', 'border-slate-200');
+                btnElement.classList.add('bg-dentanova-100', 'border-dentanova-500', 'text-dentanova-700');
+                starIcon.className = "fa-solid fa-star text-[10px] text-amber-500 animate-bounce";
+            } else {
+                btnElement.classList.remove('bg-dentanova-100', 'border-dentanova-500', 'text-dentanova-700');
+                btnElement.classList.add('bg-white', 'border-slate-200');
+                starIcon.className = "fa-solid fa-star text-[10px] text-slate-300";
+            }
+
+            hitungPencapaian();
+        }
+
+        function hitungPencapaian() {
+            let totalChecked = logsMingguan.filter(v => v).length;
+            streakCount = totalChecked;
+
+            document.getElementById('streakCounter').innerHTML = `<i class="fa-solid fa-fire text-amber-500"></i> ${streakCount} Hari`;
+
+            if (streakCount >= 1) {
+                document.getElementById('badge1').classList.remove('grayscale', 'opacity-50');
+                document.getElementById('badge1').classList.add('border-amber-400', 'shadow-sm');
+            } else {
+                document.getElementById('badge1').classList.add('grayscale', 'opacity-50');
+                document.getElementById('badge1').classList.remove('border-amber-400', 'shadow-sm');
+            }
+
+            if (streakCount >= 3) {
+                document.getElementById('badge2').classList.remove('grayscale', 'opacity-50');
+                document.getElementById('badge2').classList.add('border-purple-400', 'shadow-sm');
+            } else {
+                document.getElementById('badge2').classList.add('grayscale', 'opacity-50');
+                document.getElementById('badge2').classList.remove('border-purple-400', 'shadow-sm');
+            }
+
+            if (streakCount >= 7) {
+                document.getElementById('badge3').classList.remove('grayscale', 'opacity-50');
+                document.getElementById('badge3').classList.add('border-emerald-400', 'shadow-sm');
+                document.getElementById('badge4').classList.remove('grayscale', 'opacity-50');
+                document.getElementById('badge4').classList.add('border-indigo-400', 'shadow-sm');
+            } else {
+                document.getElementById('badge3').classList.add('grayscale', 'opacity-50');
+                document.getElementById('badge3').classList.remove('border-emerald-400', 'shadow-sm');
+                document.getElementById('badge4').classList.add('grayscale', 'opacity-50');
+                document.getElementById('badge4').classList.remove('border-indigo-400', 'shadow-sm');
+            }
+        }
+
+        function resetTracker() {
+            logsMingguan = Array(7).fill(false);
+            const buttons = document.querySelectorAll('#tracker button[onclick^="toggleDay"]');
+            buttons.forEach(btn => {
+                btn.className = "h-12 rounded-xl border-2 border-slate-200 flex flex-col items-center justify-center bg-white hover:border-dentanova-400 transition-all font-bold text-xs gap-1";
+                btn.querySelector('i').className = "fa-solid fa-star text-[10px] text-slate-300";
+            });
+            hitungPencapaian();
+        }
+
+
+        // ==========================================
+        // FITUR 4: SIMULATOR LAB INHIBISI INTERAKTIF
+        // ==========================================
+        function setupCanvasSize() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = 260;
+        }
+
+        window.addEventListener('resize', setupCanvasSize);
+
+        class SimParticle {
+            constructor(x, y, type) {
+                this.x = x;
+                this.y = y;
+                this.type = type; 
+                this.radius = type === 'bakteri' ? 12 : 5;
+                this.dx = (Math.random() - 0.5) * 1.5;
+                this.dy = (Math.random() - 0.5) * 1.5;
+                this.health = 100;
+                this.hasBiofilm = true;
+            }
+
+            update() {
+                if (this.x - this.radius < 0 || this.x + this.radius > canvas.width) this.dx *= -1;
+                if (this.y - this.radius < 0 || this.y + this.radius > canvas.height) this.dy *= -1;
+
+                this.x += this.dx;
+                this.y += this.dy;
+            }
+
+            draw() {
+                ctx.beginPath();
+                if (this.type === 'bakteri') {
+                    if (this.hasBiofilm) {
+                        ctx.strokeStyle = 'rgba(148, 163, 184, 0.4)';
+                        ctx.lineWidth = 3;
+                        ctx.setLineDash([4, 4]);
+                        ctx.arc(this.x, this.y, this.radius + 6, 0, Math.PI * 2);
+                        ctx.stroke();
+                        ctx.setLineDash([]);
+                    }
+
+                    ctx.fillStyle = this.health > 50 ? '#34d399' : '#f87171';
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = '8px sans-serif';
+                    ctx.fillText('Sw', this.x - 5, this.y + 3);
+                } else if (this.type === 'xanthone') {
+                    ctx.fillStyle = '#a855f7';
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                } else if (this.type === 'xylitol') {
+                    ctx.fillStyle = '#fbbf24';
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.closePath();
+            }
+        }
+
+        function createInitialParticles() {
+            particles = [];
+            for (let i = 0; i < 5; i++) {
+                particles.push(new SimParticle(
+                    50 + Math.random() * (canvas.width - 100),
+                    50 + Math.random() * (canvas.height - 100),
+                    'bakteri'
+                ));
+            }
+        }
+
+        function startLabAnimation() {
+            createInitialParticles();
+            function loop() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+
+                if (simRunning) {
+                    for (let i = 0; i < particles.length; i++) {
+                        for (let j = i + 1; j < particles.length; j++) {
+                            let p1 = particles[i];
+                            let p2 = particles[j];
+
+                            if ((p1.type === 'bakteri' && p2.type !== 'bakteri') || (p1.type !== 'bakteri' && p2.type === 'bakteri')) {
+                                let b = p1.type === 'bakteri' ? p1 : p2;
+                                let activeElement = p1.type !== 'bakteri' ? p1 : p2;
+
+                                let dist = Math.hypot(b.x - activeElement.x, b.y - activeElement.y);
+                                if (dist < b.radius + activeElement.radius + 5) {
+                                    if (activeElement.type === 'xanthone') {
+                                        b.hasBiofilm = false; 
+                                        b.health -= 0.5;
+                                    } else if (activeElement.type === 'xylitol' && !b.hasBiofilm) {
+                                        b.health -= 1.5; 
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    particles = particles.filter(p => p.type !== 'bakteri' || p.health > 0);
+
+                    if (particles.filter(p => p.type === 'bakteri').length === 0) {
+                        simRunning = false;
+                        document.getElementById('simStatus').innerText = "INHIBISI SELESAI (BAKTERI TERATASI)";
+                        document.getElementById('simStatus').className = "text-emerald-400";
+                    }
+                }
+
+                requestAnimationFrame(loop);
+            }
+            requestAnimationFrame(loop);
+        }
+
+        function startSimulation() {
+            simRunning = true;
+            document.getElementById('simStatus').innerText = "BERJALAN (NANO-INTERVENSI AKTIF)";
+            document.getElementById('simStatus').className = "text-purple-500 font-bold";
+
+            for (let i = 0; i < 15; i++) {
+                particles.push(new SimParticle(Math.random() * canvas.width, 10, 'xanthone'));
+                particles.push(new SimParticle(Math.random() * canvas.width, canvas.height - 10, 'xylitol'));
+            }
+        }
+
+        function resetSimulation() {
+            simRunning = false;
+            document.getElementById('simStatus').innerText = "SIAP DISIMULASIKAN";
+            document.getElementById('simStatus').className = "text-amber-400";
+            createInitialParticles();
+        }
+
+
+        // ==========================================
+        // FITUR 5: JURNAL KESEHATAN GIGI ANAK (LOCAL)
+        // ==========================================
+        let daftarJurnal = [];
+
+        function initJurnal() {
+            daftarJurnal = [
+                { tanggal: "2026-06-05", gejala: "Kondisi Gigi Sehat & Bersih", catatan: "Hari pertama anak mencoba kunyah DENTANOVA. Suka sekali rasa manis naturalnya, sikat gigi jadi lebih bersemangat." },
+                { tanggal: "2026-05-20", gejala: "Bintik Putih (White Spot)", catatan: "Ditemukan bintik putih di gusi atas sebelah kanan depan. Memulai observasi intensif." }
+            ];
+            renderJurnal();
+        }
+
+        function renderJurnal() {
+            const listContainer = document.getElementById('jurnalList');
+            if (daftarJurnal.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="text-center py-12 border-2 border-dashed border-slate-200 rounded-2xl bg-white text-slate-400">
+                        <i class="fa-solid fa-folder-open text-3xl mb-2"></i>
+                        <p class="text-xs font-medium">Belum ada catatan jurnal. Mulai catat perkembangan gigi anak!</p>
+                    </div>`;
+                return;
+            }
+
+            listContainer.innerHTML = daftarJurnal.map((j, i) => `
+                <div class="bg-white border border-slate-200 p-4 rounded-xl shadow-sm hover:shadow-md transition relative">
+                    <button onclick="hapusJurnal(${i})" class="absolute top-3 right-3 text-slate-300 hover:text-rose-600 transition text-sm">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="bg-dentanova-50 text-dentanova-700 text-[10px] font-bold px-2.5 py-1 rounded-full border border-dentanova-100">
+                            <i class="fa-regular fa-calendar-check"></i> ${j.tanggal}
+                        </span>
+                        <span class="text-xs font-extrabold text-slate-700">${j.gejala}</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">${j.catatan}</p>
+                </div>
+            `).join('');
+        }
+
+        // Custom Notification Handler
+        function showJurnalToast(message) {
+            const toast = document.getElementById('jurnalToast');
+            document.getElementById('jurnalToastMessage').innerText = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                closeJurnalToast();
+            }, 6000);
+        }
+
+        function closeJurnalToast() {
+            document.getElementById('jurnalToast').classList.add('hidden');
+        }
+
+        function simpanJurnal() {
+            const tanggal = document.getElementById('jurnalTanggal').value;
+            const gejala = document.getElementById('jurnalGejala').value;
+            const catatan = document.getElementById('jurnalCatatan').value;
+
+            if (!tanggal || !catatan.trim()) {
+                showJurnalToast("Harap isi tanggal dan berikan catatan tambahan sebelum menyimpan jurnal gigi anak.");
+                return;
+            }
+
+            daftarJurnal.unshift({ tanggal, gejala, catatan });
+            renderJurnal();
+
+            document.getElementById('jurnalTanggal').value = '';
+            document.getElementById('jurnalCatatan').value = '';
+            closeJurnalToast();
+        }
+
+        function hapusJurnal(index) {
+            daftarJurnal.splice(index, 1);
+            renderJurnal();
+        }
+    </script>
+</body>
+</html>
